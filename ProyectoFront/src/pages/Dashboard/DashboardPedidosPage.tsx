@@ -1,0 +1,1 @@
+export const DashboardPedidosPage = () => <div><h2>Gestión de Pedidos</h2></div>;

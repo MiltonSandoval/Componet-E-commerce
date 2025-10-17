@@ -1,0 +1,1 @@
+export const DashboardConfiguracionPage = () => <div><h2>Configuración del Negocio</h2></div>;

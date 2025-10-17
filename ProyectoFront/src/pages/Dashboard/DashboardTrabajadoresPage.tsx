@@ -1,0 +1,1 @@
+export const DashboardTrabajadoresPage = () => <div><h2>Gestión de Trabajadores</h2></div>;

@@ -1,0 +1,9 @@
+﻿global using AutoMapper;
+global using FluentValidation;
+global using FluentValidation.AspNetCore;
+global using Microsoft.EntityFrameworkCore;
+global using System.ComponentModel.DataAnnotations;
+global using WebApp_Backend.DataAccess;
+global using WebApp_Backend.DTOs.UsuariosDTOs;
+global using WebApp_Backend.Models;
+global using WebApp_Backend.Services.Usuarios;

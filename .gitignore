@@ -1,0 +1,32 @@
+# Ignore Visual Studio files
+.vs/
+*.suo
+*.user
+# Ignore database y context
+/WebApp_Backend/WebApp_Backend/Base_de_datos/
+# Ignore .NET build outputs
+/WebApp_Backend/WebApp_Backend/bin/
+/WebApp_Backend/WebApp_Backend/obj/
+
+# Ignore Node.js dependencies
+/ProyectoFront/node_modules/
+
+# Ignore frontend build outputs
+/ProyectoFront/dist/
+/ProyectoFront/build/
+
+# Ignore sensitive configuration files
+appsettings.json
+appsettings.Development.json
+*.secrets.json
+
+# Ignore log files
+*.log
+
+/WebApp_Backend/WebApp_Backend/DataAccess/
+
+# Ignore OS-generated files
+.DS_Store
+Thumbs.db
+
+

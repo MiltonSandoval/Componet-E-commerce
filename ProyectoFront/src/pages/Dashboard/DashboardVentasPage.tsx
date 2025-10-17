@@ -1,0 +1,1 @@
+export const DashboardVentasPage = () => <div><h2>Historial de Ventas</h2></div>;

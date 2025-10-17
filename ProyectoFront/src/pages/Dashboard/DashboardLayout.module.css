@@ -1,0 +1,26 @@
+.dashboardLayout {
+    display: flex;
+}
+
+.mainContent {
+    margin-left: 250px; /* Mismo ancho que el sidebar */
+    flex-grow: 1;
+    padding: 2rem;
+    background-color: #f7fafc; /* Un fondo claro para el contenido */
+    min-height: 100vh;
+}
+
+.header {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    margin-bottom: 2rem;
+}
+
+.businessTitle {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1a202c;
+    text-align: center;
+}

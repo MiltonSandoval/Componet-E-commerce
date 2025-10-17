@@ -1,0 +1,21 @@
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
+namespace WebApp_Backend.DTOs.UsuariosDTOs
+{
+    public class AdminUsuarioUpdateDto
+    {
+        [Required]
+        public string Nombre { get; set; }
+        [Required]
+        public string Apellido { get; set; }
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; }
+        public string? Telefono { get; set; }
+        
+        // Lista de nombres de roles, ej: ["Cliente", "Emprendedor"]
+        [Required]
+        public List<string> Roles { get; set; } = new();
+    }
+}

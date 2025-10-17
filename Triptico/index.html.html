@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tríptico CompoNet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .trifold-container {
+            background: white;
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .panel {
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-front {
+            background: linear-gradient(135deg, #5b4fb8 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #5b4fb8;
+        }
+
+        .logo-text {
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .panel-front h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .panel-front p {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+
+        .rocket-icon {
+            font-size: 80px;
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .panel-center {
+            background: #f8f9fa;
+        }
+
+        .panel-center h2 {
+            color: #5b4fb8;
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 10px;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .benefits-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #333;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .benefits-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(135deg, #5b4fb8, #764ba2);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .benefit-title {
+            font-weight: bold;
+            color: #5b4fb8;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .panel-right {
+            background: white;
+        }
+
+        .panel-right h2 {
+            color: #5b4fb8;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .services-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .services-list li {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #764ba2;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #5b4fb8, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .cta-section h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .qr-placeholder {
+            width: 100px;
+            height: 100px;
+            background: white;
+            margin: 15px auto;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #5b4fb8;
+            font-weight: bold;
+        }
+
+        .contact-info {
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .testimonial {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #5b4fb8;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .testimonial-author {
+            color: #5b4fb8;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .feature-item h4 {
+            color: #5b4fb8;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .feature-item p {
+            font-size: 11px;
+            color: #666;
+        }
+
+        @media (max-width: 900px) {
+            .trifold-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="trifold-container">
+        <!-- PANEL FRONTAL -->
+        <div class="panel panel-front">
+            <div class="logo-container">
+                <div class="logo-icon">🛍️</div>
+                <div class="logo-text">CompoNet</div>
+            </div>
+            <div class="rocket-icon">🚀</div>
+            <h1>¡IMPULSA TU NEGOCIO HACIA EL ÉXITO DIGITAL!</h1>
+            <p>Tu plataforma completa de e-commerce</p>
+        </div>
+
+        <!-- PANEL CENTRAL -->
+        <div class="panel panel-center">
+            <h2>¿POR QUÉ COMPONET?</h2>
+            <ul class="benefits-list">
+                <li>
+                    <span class="benefit-title">Gestión Total</span>
+                    Administra productos, pedidos, inventario y trabajadores desde un solo lugar
+                </li>
+                <li>
+                    <span class="benefit-title">Dashboard Inteligente</span>
+                    Visualiza tus ventas, ganancias y estadísticas en tiempo real
+                </li>
+                <li>
+                    <span class="benefit-title">Alcance Global</span>
+                    Vende 24/7 y llega a clientes en cualquier momento
+                </li>
+                <li>
+                    <span class="benefit-title">Múltiples Pagos</span>
+                    QR, tarjetas de débito y más opciones seguras
+                </li>
+                <li>
+                    <span class="benefit-title">Seguimiento Completo</span>
+                    Monitorea cada pedido desde la confirmación hasta la entrega
+                </li>
+                <li>
+                    <span class="benefit-title">IA Integrada</span>
+                    Asistente virtual para ayudar a tus clientes
+                </li>
+            </ul>
+
+            <div class="feature-grid" style="margin-top: 20px;">
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h4>Analytics</h4>
+                    <p>Datos en tiempo real</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Seguro</h4>
+                    <p>Pagos protegidos</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h4>Responsive</h4>
+                    <p>Desde cualquier dispositivo</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Rápido</h4>
+                    <p>Carga instantánea</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL DERECHO -->
+        <div class="panel panel-right">
+            <h2>FUNCIONALIDADES PRINCIPALES</h2>
+            
+            <ul class="services-list">
+                <li><strong>🏪 Para Negocios:</strong> Dashboard completo, gestión de productos, control de inventario y ventas</li>
+                <li><strong>👥 Gestión de Personal:</strong> Añade trabajadores y administra permisos</li>
+                <li><strong>📦 Control de Pedidos:</strong> Sistema completo de seguimiento (pendiente → confirmado → enviado → entregado)</li>
+                <li><strong>💬 Sistema de Reseñas:</strong> Calificaciones y comentarios de clientes</li>
+                <li><strong>📈 Reportes Detallados:</strong> Ventas por día, semana y mes</li>
+                <li><strong>🛒 Carrito Inteligente:</strong> Gestión automática de carritos abandonados</li>
+            </ul>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"Gracias a CompoNet, mi negocio de tecnología creció un 300% en solo 3 meses. ¡Increíble plataforma!"</p>
+                <p class="testimonial-author">— María G., TechStore</p>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"La gestión de inventario y pedidos nunca fue tan fácil. Todo en un solo lugar."</p>
+                <p class="testimonial-author">— Carlos R., MegaShop</p>
+            </div>
+
+            <div class="cta-section">
+                <h3>¡ÚNETE HOY!</h3>
+                <div class="qr-placeholder">
+                    Código QR
+                </div>
+                <div class="contact-info">
+                    <div>📧 info@componet.com</div>
+                    <div>📱 +591 7XX XXXXX</div>
+                    <div>🌐 www.componet.com</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

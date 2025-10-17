@@ -1,0 +1,1 @@
+export const DashboardResenasPage = () => <div><h2>Administración de Reseñas</h2></div>;
